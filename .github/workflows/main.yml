@@ -10,11 +10,14 @@ jobs:
         - name: install python version
           uses: actions/setup-python@v7
           with:
-            python-version: ${{ env.PYTH_VERSION}}
+            python-version: ${{ env.PYTH_VERSION }}
         - name: Checkout the code 
           uses: actions/checkout@v7
         - name: Install dependencies
           run: |
            pip install --upgrade pip
            pip install -r requirements.txt
-           echo " $GITHUB_WORKSPACE "
+        - name: Set pythonPath
+          run: echo "PYTHONPATH"=$GITHUB_WORKSPACE >> $GITHUB_ENV
+        - name: Code Test 
+          run: pytest tests --cov=app --cov-report=xml
